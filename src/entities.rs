@@ -34,6 +34,7 @@ pub enum WeaponType {
 #[derive(Debug, Clone)]
 pub struct Player {
     pub pos: Pos,
+    pub vx: f32,
     pub lives: u8,
     pub weapon: WeaponType,
     pub weapon_ticks: u32,
@@ -48,6 +49,7 @@ impl Player {
         let w = sprites::sprite_width(&sprites::PLAYER) as f32;
         Self {
             pos: Pos::new((field_width as f32 - w) / 2.0, 0.0), // y set by game
+            vx: 0.0,
             lives: 3,
             weapon: WeaponType::Normal,
             weapon_ticks: 0,

@@ -91,11 +91,10 @@ impl Game {
     pub fn handle_action(&mut self, action: Action) {
         match action {
             Action::MoveLeft => {
-                self.player.pos.x = (self.player.pos.x - 1.5).max(0.0);
+                self.player.vx = (self.player.vx - 0.8).max(-4.0);
             }
             Action::MoveRight => {
-                self.player.pos.x =
-                    (self.player.pos.x + 1.5).min(self.field_width as f32 - self.player.width());
+                self.player.vx = (self.player.vx + 0.8).min(4.0);
             }
             Action::Shoot => {
                 if self.player.shoot_cooldown == 0 {
@@ -154,6 +153,14 @@ impl Game {
     }
 
     fn tick_player_timers(&mut self) {
+        // Apply velocity and friction
+        self.player.pos.x += self.player.vx;
+        self.player.vx *= 0.75;
+        if self.player.vx.abs() < 0.1 {
+            self.player.vx = 0.0;
+        }
+        self.player.pos.x = self.player.pos.x.clamp(0.0, self.field_width as f32 - self.player.width());
+
         if self.player.shoot_cooldown > 0 {
             self.player.shoot_cooldown -= 1;
         }
